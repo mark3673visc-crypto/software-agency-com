@@ -33,9 +33,7 @@ export default function Home() {
     <>
       {/* ============ HERO ============ */}
       <section className="hero">
-        <div className="bg-glow" /><div className="bg-grid" />
-        <div className="blob blob-a" /><div className="blob blob-b" />
-        <div className="container hero-grid">
+        <div className="bg-glow" /><div className="bg-grid" />        <div className="container hero-grid">
           <div>
             <p className="eyebrow pill fade-up"><span className="dot" />AI · Strategy · Technology</p>
             <h1 className="fade-up d1">Transform Your Ideas Into <em className="shimmer">Intelligent</em> Business Solutions.</h1>

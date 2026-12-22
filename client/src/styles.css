@@ -25,9 +25,10 @@
   --gradient-text: linear-gradient(100deg, oklch(98% .01 250) 0%, var(--primary-glow) 55%, var(--primary) 100%);
   --gradient-card: linear-gradient(180deg, color-mix(in oklab, var(--surface-elevated) 80%, transparent) 0%, var(--surface) 100%);
   --gradient-line: linear-gradient(90deg, transparent, var(--primary) 20%, var(--primary-glow) 80%, transparent);
+  /* top "spotlight" + a soft glow behind the hero visual — no hard edges */
   --gradient-hero:
-    radial-gradient(60% 50% at 70% 30%, color-mix(in oklab, var(--primary) 28%, transparent) 0%, transparent 70%),
-    radial-gradient(40% 40% at 10% 80%, color-mix(in oklab, var(--primary-glow) 12%, transparent) 0%, transparent 70%);
+    radial-gradient(70% 60% at 50% -8%, oklch(55% .15 254 / .28) 0%, transparent 72%),
+    radial-gradient(38% 45% at 74% 42%, oklch(60% .17 252 / .16) 0%, transparent 70%);
 
   --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 40%, transparent), 0 10px 40px -10px color-mix(in oklab, var(--primary) 60%, transparent);
   --shadow-elegant: 0 30px 80px -30px oklch(10% .04 264 / .65);
@@ -43,14 +44,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; overflow-x: clip; }
 /* keep single-column grids from growing wider than the screen */
 .grid, .split, .hero-grid, .steps, .timeline, .timeline > li, .service-row, .footer-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
 body {
-  /* gentle "aurora" background: soft blue, cyan and violet glows over a navy base */
+  /* calm, even navy: one soft light from the top, a slight vignette at the edges */
   background-color: var(--background);
   background-image:
-    radial-gradient(1100px 700px at 88% -8%, oklch(52% .14 252 / .38), transparent 62%),
-    radial-gradient(900px 650px at -12% 28%, oklch(55% .11 215 / .22), transparent 60%),
-    radial-gradient(1000px 750px at 105% 62%, oklch(50% .13 285 / .2), transparent 60%),
-    radial-gradient(1100px 800px at 15% 108%, oklch(52% .12 240 / .24), transparent 60%),
-    linear-gradient(180deg, oklch(24% .05 260), oklch(20.5% .045 264));
+    radial-gradient(140% 90% at 50% 0%, oklch(25.5% .05 258) 0%, transparent 70%),
+    linear-gradient(180deg, oklch(23% .045 261) 0%, oklch(21% .042 263) 100%);
   background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -166,19 +164,22 @@ h1 em.shimmer {
 .page-hero { padding: 9rem 0 4rem; border-bottom: 1px solid var(--border); }
 .page-hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.9rem); max-width: 56rem; }
 .bg-glow, .bg-grid, .blob { position: absolute; pointer-events: none; }
-.bg-glow { inset: 0; background-image: var(--gradient-hero); }
+/* every hero layer fades out to the page colour, so the hero never ends with a visible edge */
+.bg-glow {
+  inset: 0; background-image: var(--gradient-hero);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
 .bg-grid {
   inset: 0;
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(80% 60% at 50% 30%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(80% 60% at 50% 30%, #000 30%, transparent 75%);
+    linear-gradient(to right, oklch(100% 0 0 / .035) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(100% 0 0 / .035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000 20%, transparent 75%);
 }
-.blob { border-radius: 50%; filter: blur(64px); animation: drift 14s ease-in-out infinite; }
-.blob-a { left: -8rem; top: 6rem; width: 24rem; height: 24rem; background: color-mix(in oklab, var(--primary) 15%, transparent); }
-.blob-b { right: -6rem; bottom: 0; width: 20rem; height: 20rem; background: color-mix(in oklab, var(--primary-glow) 10%, transparent); animation-delay: 4s; }
 
 .hero-grid { position: relative; display: grid; gap: 3.5rem; align-items: center; }
 .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem; border: 1px solid var(--border-strong); border-radius: 999px; margin-bottom: 1.5rem; }
