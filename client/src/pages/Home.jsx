@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon.jsx";
 import Reveal from "../components/Reveal.jsx";
-import Sphere from "../components/Sphere.jsx";
-import { SectionHead, CtaBand, NetworkVisual, Loading } from "../components/Common.jsx";
+import HeroScene from "../components/HeroScene.jsx";
+import DashboardVisual from "../components/DashboardVisual.jsx";
+import ConnectVisual from "../components/ConnectVisual.jsx";
+import { SectionHead, CtaBand, Loading } from "../components/Common.jsx";
 import { useApi } from "../api.js";
 
 const AUDIENCES = [
@@ -49,10 +51,24 @@ export default function Home() {
             </dl>
           </div>
           <div className="hero-visual fade-up d2">
-            <div className="halo" /><div className="ring" />
-            <div className="frame"><Sphere /></div>
-            <div className="float-tag one"><p className="eyebrow">Idea</p><p>Validated &amp; scoped</p></div>
-            <div className="float-tag two"><p className="eyebrow">Solution</p><p>Intelligent &amp; deployed</p></div>
+            <div className="halo" />
+            <div className="frame"><HeroScene /></div>
+            <div className="float-tag one">
+              <span className="tag-icon"><Icon name="sparkles" /></span>
+              <div>
+                <p className="eyebrow">Idea</p>
+                <p className="tag-title">Validated &amp; scoped</p>
+                <p className="tag-meta"><span className="tag-dot" />Feasibility 92%</p>
+              </div>
+            </div>
+            <div className="float-tag two">
+              <span className="tag-icon ok"><Icon name="check" /></span>
+              <div>
+                <p className="eyebrow">Solution</p>
+                <p className="tag-title">Intelligent &amp; deployed</p>
+                <span className="tag-bar"><span /></span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -105,7 +121,7 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
-            <Reveal><NetworkVisual seed={0} /></Reveal>
+            <Reveal><DashboardVisual /></Reveal>
           </div>
         </div>
       </section>
@@ -148,7 +164,7 @@ export default function Home() {
               <p className="eyebrow">Why choose us</p>
               <h2>Where technology meets business <em>sense.</em></h2>
               <p className="lead">We bring together AI expertise, strategic thinking and practical delivery — so recommendations are both ambitious and achievable.</p>
-              <NetworkVisual seed={1} style={{ marginTop: "2.5rem", minHeight: "18rem", height: "auto", aspectRatio: "16/10" }} />
+              <ConnectVisual style={{ marginTop: "2.5rem", minHeight: 0, height: "auto", aspectRatio: "600/380" }} />
             </Reveal>
             <ul className="features">
               {REASONS.map((r, i) => (

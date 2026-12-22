@@ -1,6 +1,7 @@
 import Icon from "../components/Icon.jsx";
 import Reveal from "../components/Reveal.jsx";
-import { PageHero, SectionHead, CtaBand, NetworkVisual } from "../components/Common.jsx";
+import { PageHero, SectionHead, CtaBand } from "../components/Common.jsx";
+import ConnectVisual from "../components/ConnectVisual.jsx";
 import { SITE } from "../config.js";
 
 const VALUES = [
@@ -51,7 +52,14 @@ export default function About() {
               {["Artificial intelligence", "Business strategy", "Research", "Engineering", "Practical implementation"].map(c => <li key={c}>{c}</li>)}
             </ul>
           </Reveal>
-          <Reveal><NetworkVisual seed={2} /></Reveal>
+          <Reveal style={{ alignSelf: "center" }}>
+            <ConnectVisual
+              style={{ minHeight: 0, height: "auto", aspectRatio: "600/380" }}
+              left={{ icon: "sparkles", label: "Ideas", chips: ["Research", "Vision", "Insight"] }}
+              center={{ label: "Technology" }}
+              right={{ icon: "briefcase", label: "Business", chips: ["Strategy", "Market", "Delivery"] }}
+            />
+          </Reveal>
         </div>
       </section>
 

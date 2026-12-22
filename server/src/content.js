@@ -54,7 +54,7 @@ export const steps = [
 ];
 
 export const concepts = [
-  { tag: "AI-powered business automation", title: "Intelligent Back-Office Automation", problem: "Teams spend hours each week manually processing invoices, emails and forms.", impact: "Less manual work, faster processing and fewer data-entry errors." },
+  { tag: "AI business automation", title: "Intelligent Back-Office Automation", problem: "Teams spend hours each week manually processing invoices, emails and forms.", impact: "Less manual work, faster processing and fewer data-entry errors." },
   { tag: "AI customer support", title: "AI Customer Support Assistant", problem: "Support volume grows faster than the team, and answers are inconsistent.", impact: "Faster first responses and more consistent answers, while agents focus on complex cases." },
   { tag: "Intelligent platforms", title: "Unified Operations Platform", problem: "Data lives in disconnected tools, making decisions slow and reactive.", impact: "A single view of operations and better-informed decisions." },
   { tag: "Startup MVP development", title: "Marketplace MVP in 12 Weeks", problem: "A founder needs to test a two-sided marketplace idea without overbuilding.", impact: "Earlier evidence of demand with controlled cost and risk." },
