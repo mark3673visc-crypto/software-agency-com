@@ -52,6 +52,8 @@ node_modules/
 # local SQLite database
 *.db
 *.db-journal
+*.db-wal
+*.db-shm
 
 # editor settings
 .vscode/

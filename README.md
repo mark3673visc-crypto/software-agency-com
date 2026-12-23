@@ -48,6 +48,21 @@ src/
 └─ payload.config.ts     picks the database and file storage from the environment settings
 ```
 
+## Tests
+
+```bash
+npm run test:int     # unit tests (the enquiry emails) and a database check
+npm run test:e2e     # the whole site in a browser: pages, links, forms, roles, preview, SEO, motion
+```
+
+`test:e2e` uses the dev server at http://localhost:3000 if one is running (or a production
+`npm start`, which also tests caching), and starts one otherwise. On a database with no accounts
+it creates its own; otherwise set `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` to an admin account.
+Everything it creates uses `@e2e.test` addresses and is removed at the end. On a freshly started dev
+server the first run is slow while pages compile; a production build (`npm run build && npm start`)
+is faster and closest to the live site. Point it at another
+copy of the site with `E2E_BASE_URL`, e.g. staging.
+
 ## Changing the content model
 
 After adding or changing a field in `src/collections` or `src/globals`:

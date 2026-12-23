@@ -40,7 +40,13 @@ const db = usePostgres
       push: false,
       migrationDir: path.resolve(dirname, 'migrations'),
     })
-  : sqliteAdapter({ client: { url: databaseUrl } })
+  : sqliteAdapter({
+      client: { url: databaseUrl },
+      // In development Payload re-checks the tables whenever a page is first compiled, which briefly
+      // locks the file. Wait for the lock instead of failing, and let reads carry on meanwhile (WAL).
+      busyTimeout: 5000,
+      wal: true,
+    })
 
 // File uploads: Supabase Storage (through its S3-compatible API) when S3_BUCKET is set,
 // otherwise the local media/ folder. Netlify's disk is wiped on every deploy, so set these there.
