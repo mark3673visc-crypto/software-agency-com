@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
-        <Header brand={site.brand} bookHref={bookingHref(site)} />
+        <div className="dark"><Header brand={site.brand} bookHref={bookingHref(site)} /></div>
         <main id="main">{children}</main>
         <Footer brand={site.brand} tagline={site.tagline} email={site.email} phone={site.phone} address={site.address} socials={site.socials} />
       </body>

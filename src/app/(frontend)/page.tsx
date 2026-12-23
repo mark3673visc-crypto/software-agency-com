@@ -15,6 +15,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <div className="dark">
       <section className="wrap hero">
         <div className="hero-text">
           <p className="kick">Independent AI &amp; business consultants</p>
@@ -52,6 +53,7 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+      </div>
 
       {!!site.clients?.length && (
         <section aria-label="Clients" className="band">
@@ -88,7 +90,7 @@ export default async function HomePage() {
       )}
 
       {offers.length > 0 && (
-        <section id="work-with-us" className="band section">
+        <section id="work-with-us" className="dark section">
           <div className="wrap">
             <p className="kick">Work with us</p>
             <h2 className="h h2">Clear engagements, fixed scope.</h2>

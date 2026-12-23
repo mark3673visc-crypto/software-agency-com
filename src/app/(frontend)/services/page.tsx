@@ -44,7 +44,7 @@ export default async function ServicesPage() {
       </section>
 
       {offers.docs.length > 0 && (
-        <section className="band section">
+        <section className="dark section">
           <div className="wrap">
             <p className="kick">Work with us</p>
             <h2 className="h h2">Clear engagements, fixed scope.</h2>

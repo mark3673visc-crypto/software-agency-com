@@ -14,7 +14,7 @@ export function Offers({ offers, bookHref }: { offers: Offer[]; bookHref: string
             </ul>
           )}
           <p className="h offer-price">{o.price}</p>
-          <a href={bookHref} className={`btn ${o.highlight ? 'btn-light' : 'btn-dark-outline'} offer-cta`}>
+          <a href={bookHref} className={`btn ${o.highlight ? 'btn-navy' : 'btn-dark-outline'} offer-cta`}>
             {o.ctaLabel || 'Get in touch'}
           </a>
         </article>
