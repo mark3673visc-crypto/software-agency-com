@@ -9,7 +9,10 @@ export const CATEGORIES = [
 export const Posts: CollectionConfig = {
   slug: 'posts',
   labels: { singular: 'Article', plural: 'Articles' },
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'category', 'publishedAt', '_status'] },
+  admin: {
+    useAsTitle: 'title', defaultColumns: ['title', 'category', 'publishedAt', '_status'],
+    preview: (doc) => (doc?.slug ? `/preview?path=${encodeURIComponent(`/insights/${doc.slug}`)}` : null),
+  },
   defaultSort: '-publishedAt',
   versions: { drafts: true },
   access: {

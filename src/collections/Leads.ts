@@ -1,15 +1,17 @@
 import type { CollectionConfig } from 'payload'
-import { staff } from '../access'
+import { admin, staff } from '../access'
+import { sendLeadEmails } from '../email/leadEmails'
 import { submitLead } from '../endpoints/forms'
 
-// Consultation requests. Visitors submit them through /api/contact (see app/(frontend)/api/contact),
-// which validates the form; only staff can read or change them here.
+// Consultation requests. Visitors submit them through /api/leads/submit (see endpoints/forms.ts),
+// which validates the form; only staff can read or change them here, and only admins can delete them.
 export const Leads: CollectionConfig = {
   slug: 'leads',
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'email', 'category', 'status', 'createdAt'], group: 'Sales' },
   defaultSort: '-createdAt',
   endpoints: [submitLead],
-  access: { read: staff, create: staff, update: staff, delete: staff },
+  access: { read: staff, create: staff, update: staff, delete: admin },
+  hooks: { afterChange: [sendLeadEmails] },
   fields: [
     {
       name: 'status', type: 'select', defaultValue: 'new', required: true, admin: { position: 'sidebar' },

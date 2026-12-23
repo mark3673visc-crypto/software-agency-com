@@ -1,9 +1,10 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { s3Storage } from '@payloadcms/storage-s3'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, type CollectionConfig, type GlobalConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
@@ -22,6 +23,7 @@ import { Leads } from './collections/Leads'
 import { Subscribers } from './collections/Subscribers'
 import { SiteSettings } from './globals/SiteSettings'
 import { Process } from './globals/Process'
+import { revalidateAfterChange, revalidateAfterDelete, revalidateGlobal } from './hooks/revalidate'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -60,6 +62,34 @@ const storage = process.env.S3_BUCKET
     ]
   : []
 
+// Email: Resend when RESEND_API_KEY is set. Without it, Payload prints each email to the server log,
+// which is fine for working locally. EMAIL_FROM must be an address on a domain verified in Resend.
+const email = process.env.RESEND_API_KEY
+  ? resendAdapter({
+      apiKey: process.env.RESEND_API_KEY,
+      defaultFromAddress: process.env.EMAIL_FROM || 'onboarding@resend.dev',
+      defaultFromName: process.env.EMAIL_FROM_NAME || 'NEXORA',
+    })
+  : undefined
+
+// Everything visitors can see refreshes the site's cached pages when staff save it.
+const PRIVATE = new Set(['leads', 'subscribers', 'users'])
+const withRefresh = (c: CollectionConfig): CollectionConfig =>
+  PRIVATE.has(c.slug)
+    ? c
+    : {
+        ...c,
+        hooks: {
+          ...c.hooks,
+          afterChange: [...(c.hooks?.afterChange || []), revalidateAfterChange],
+          afterDelete: [...(c.hooks?.afterDelete || []), revalidateAfterDelete],
+        },
+      }
+const withGlobalRefresh = (g: GlobalConfig): GlobalConfig => ({
+  ...g,
+  hooks: { ...g.hooks, afterChange: [...(g.hooks?.afterChange || []), revalidateGlobal] },
+})
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -67,8 +97,9 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Team, Offers, Services, Industries, CaseStudies, Posts, Testimonials, Faqs, Leads, Subscribers, Pages, Media, Users],
-  globals: [SiteSettings, Process],
+  collections: [Team, Offers, Services, Industries, CaseStudies, Posts, Testimonials, Faqs, Leads, Subscribers, Pages, Media, Users].map(withRefresh),
+  globals: [SiteSettings, Process].map(withGlobalRefresh),
+  email,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

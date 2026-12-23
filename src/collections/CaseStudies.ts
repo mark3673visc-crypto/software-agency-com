@@ -4,7 +4,11 @@ import { anyone, staff } from '../access'
 export const CaseStudies: CollectionConfig = {
   slug: 'case-studies',
   labels: { singular: 'Case study', plural: 'Case studies' },
-  admin: { useAsTitle: 'title', defaultColumns: ['title', 'client', 'featured', '_status'] },
+  admin: {
+    useAsTitle: 'title', defaultColumns: ['title', 'client', 'featured', '_status'],
+    // The Preview button opens the page with the latest draft (see app/(frontend)/preview).
+    preview: (doc) => (doc?.slug ? `/preview?path=${encodeURIComponent(`/work/${doc.slug}`)}` : null),
+  },
   // Drafts, so nothing appears on the site until someone publishes it.
   versions: { drafts: true },
   access: {

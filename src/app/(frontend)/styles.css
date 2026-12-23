@@ -271,3 +271,9 @@ img { max-width: 100%; }
 .cta .btn-outline { border-color: var(--accent-ink); color: var(--accent-ink); }
 .cta .btn-outline:hover { background: rgba(13, 27, 51, 0.08); color: var(--accent-ink); }
 .site-footer .muted { color: var(--on-navy-muted); }
+
+/* Draft preview banner (staff only) */
+.preview-banner { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: center; padding: 10px 20px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; }
+.preview-banner form { margin: 0; }
+.booking-card { margin-top: 32px; padding: 24px; border-radius: var(--radius); background: var(--band); }
+.booking-card .h3 { margin-top: 0; }

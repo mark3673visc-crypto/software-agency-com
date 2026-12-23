@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { CtaBlock } from '../../_components/CtaBlock'
 import { NewsletterForm } from '../../_components/NewsletterForm'
@@ -11,9 +12,11 @@ export const revalidate = 60
 
 async function getPost(slug: string) {
   const payload = await getClient()
+  // In preview (staff only, see preview/route.ts) show the latest draft, published or not.
+  const { isEnabled: preview } = await draftMode()
   const res = await payload.find({
-    collection: 'posts', limit: 1, depth: 1,
-    where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
+    collection: 'posts', limit: 1, depth: 1, draft: preview,
+    where: preview ? { slug: { equals: slug } } : { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
   })
   return res.docs[0]
 }

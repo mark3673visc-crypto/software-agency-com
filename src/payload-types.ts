@@ -447,6 +447,11 @@ export interface Page {
  */
 export interface User {
   id: number;
+  name?: string | null;
+  /**
+   * Admins also manage staff accounts and site settings, and can delete leads.
+   */
+  role: 'admin' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -785,6 +790,8 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -877,6 +884,15 @@ export interface SiteSetting {
       }[]
     | null;
   /**
+   * Who gets an email for each new enquiry. Separate several addresses with commas. Empty: the contact email above.
+   */
+  leadAlertTo?: string | null;
+  autoReply?: boolean | null;
+  /**
+   * Empty: a standard "a partner will reply within one business day" message.
+   */
+  autoReplyMessage?: string | null;
+  /**
    * Budget ranges offered on the contact form
    */
   budgets?:
@@ -937,6 +953,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         logo?: T;
         id?: T;
       };
+  leadAlertTo?: T;
+  autoReply?: T;
+  autoReplyMessage?: T;
   budgets?:
     | T
     | {
