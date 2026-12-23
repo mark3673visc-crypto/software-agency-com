@@ -2,6 +2,7 @@ import React from 'react'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import { Header } from './_components/Header'
 import { PreviewBanner } from './_components/PreviewBanner'
+import { Reveal } from './_components/Reveal'
 import { Footer } from './_components/Footer'
 import { bookingHref, getSite } from './_lib/data'
 import './styles.css'
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <PreviewBanner />
         <div className="dark"><Header brand={site.brand} bookHref={bookingHref(site)} /></div>
         <main id="main">{children}</main>
+        <Reveal />
         <Footer brand={site.brand} tagline={site.tagline} email={site.email} phone={site.phone} address={site.address} socials={site.socials} />
       </body>
     </html>
