@@ -4,7 +4,7 @@ export const revalidate = 60
 
 export async function generateMetadata() {
   const page = await getTextPage('terms')
-  return { title: page?.title ?? 'Terms of use' }
+  return { title: page?.title ?? 'Terms of use', description: page?.intro ?? undefined, alternates: { canonical: '/terms' } }
 }
 
 export default function Page() {

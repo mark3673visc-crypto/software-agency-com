@@ -3,12 +3,24 @@ import Link from 'next/link'
 import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { CtaBlock } from '../../_components/CtaBlock'
+import { JsonLd } from '../../_components/JsonLd'
 import { NewsletterForm } from '../../_components/NewsletterForm'
+import { siteUrl } from '@/siteUrl'
 import { RichText, hasText } from '../../_components/RichText'
-import { asMedia, getClient } from '../../_lib/data'
+import { asMedia, getClient, getSite } from '../../_lib/data'
 import { formatDate } from '../../_lib/format'
 
 export const revalidate = 60
+
+// Build every published page ahead of time; new ones are built on their first visit.
+export async function generateStaticParams() {
+  const payload = await getClient()
+  const { docs } = await payload.find({
+    collection: 'posts', limit: 0, pagination: false, depth: 0, select: { slug: true },
+    where: { _status: { equals: 'published' } },
+  })
+  return docs.map((d) => ({ slug: d.slug }))
+}
 
 async function getPost(slug: string) {
   const payload = await getClient()
@@ -23,15 +35,27 @@ async function getPost(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = await getPost((await params).slug)
-  return { title: p?.title ?? 'Article', description: p?.excerpt }
+  if (!p) return { title: 'Article' }
+  return { title: p.title, description: p.excerpt, alternates: { canonical: `/insights/${p.slug}` } }
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getPost((await params).slug)
+  const [p, site] = await Promise.all([getPost((await params).slug), getSite()])
   if (!p) notFound()
   const cover = asMedia(p.cover)
   return (
     <>
+      <JsonLd
+        data={{
+          '@type': 'Article',
+          headline: p.title,
+          description: p.excerpt,
+          url: `${siteUrl()}/insights/${p.slug}`,
+          ...(p.publishedAt && { datePublished: p.publishedAt }),
+          dateModified: p.updatedAt,
+          publisher: { '@type': 'Organization', name: site.brand, url: siteUrl() },
+        }}
+      />
       <article className="wrap section-tight article">
         <Link href="/insights" className="link-arrow">← All articles</Link>
         <p className="muted small case-meta">

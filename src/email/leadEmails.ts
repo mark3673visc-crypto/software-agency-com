@@ -1,8 +1,7 @@
 import type { CollectionAfterChangeHook } from 'payload'
 import type { Lead } from '../payload-types'
+import { siteUrl } from '../siteUrl'
 
-// The public address of the site, for links in emails. Netlify sets URL on every deploy.
-export const siteUrl = () => (process.env.SITE_URL || process.env.URL || 'http://localhost:3000').replace(/\/$/, '')
 
 const esc = (v: unknown) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)

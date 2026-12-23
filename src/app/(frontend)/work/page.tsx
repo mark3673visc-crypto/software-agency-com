@@ -5,7 +5,10 @@ import { PageIntro } from '../_components/PageIntro'
 import { asMedia, getClient } from '../_lib/data'
 
 export const revalidate = 60
-export const metadata = { title: 'Work', description: 'Case studies: what our clients walked away with.' }
+export const metadata = {
+  title: 'Work', description: 'Case studies: what our clients walked away with.',
+  alternates: { canonical: '/work' },
+}
 
 export default async function WorkPage() {
   const payload = await getClient()

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { track } from '../_lib/track'
 
 export function NewsletterForm() {
   const [state, setState] = useState<{ kind: 'idle' | 'sending' | 'done' | 'error'; message?: string }>({ kind: 'idle' })
@@ -16,6 +17,7 @@ export function NewsletterForm() {
         body: JSON.stringify({ email }),
       })
       const data = await res.json().catch(() => ({}))
+      if (res.ok) track('Newsletter signup')
       setState(res.ok ? { kind: 'done', message: data.message } : { kind: 'error', message: data.error || 'Something went wrong.' })
     } catch {
       setState({ kind: 'error', message: 'Could not reach the server. Please try again.' })

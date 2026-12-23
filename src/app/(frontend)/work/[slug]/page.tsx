@@ -8,6 +8,16 @@ import { asMedia, getClient } from '../../_lib/data'
 
 export const revalidate = 60
 
+// Build every published page ahead of time; new ones are built on their first visit.
+export async function generateStaticParams() {
+  const payload = await getClient()
+  const { docs } = await payload.find({
+    collection: 'case-studies', limit: 0, pagination: false, depth: 0, select: { slug: true },
+    where: { _status: { equals: 'published' } },
+  })
+  return docs.map((d) => ({ slug: d.slug }))
+}
+
 async function getCase(slug: string) {
   const payload = await getClient()
   // In preview (staff only, see preview/route.ts) show the latest draft, published or not.
@@ -21,7 +31,8 @@ async function getCase(slug: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const c = await getCase((await params).slug)
-  return { title: c?.title ?? 'Case study', description: c?.problem }
+  if (!c) return { title: 'Case study' }
+  return { title: c.title, description: c.problem, alternates: { canonical: `/work/${c.slug}` } }
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {

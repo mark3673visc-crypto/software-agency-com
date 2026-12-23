@@ -6,7 +6,10 @@ import { PageIntro } from '../_components/PageIntro'
 import { getClient } from '../_lib/data'
 import { formatDate, slugifyCategory } from '../_lib/format'
 
-export const metadata = { title: 'Insights', description: 'Practical writing on AI, business strategy and technology decisions.' }
+export const metadata = {
+  title: 'Insights', description: 'Practical writing on AI, business strategy and technology decisions.',
+  alternates: { canonical: '/insights' },
+}
 
 export default async function InsightsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category: categorySlug } = await searchParams

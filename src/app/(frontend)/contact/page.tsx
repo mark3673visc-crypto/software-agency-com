@@ -1,7 +1,10 @@
 import { ContactForm } from '../_components/ContactForm'
 import { getClient, getSite } from '../_lib/data'
 
-export const metadata = { title: 'Contact' }
+export const metadata = {
+  title: 'Contact', description: 'Book a free 30-minute call with a partner, or send us a message.',
+  alternates: { canonical: '/contact' },
+}
 
 // Re-read content from Payload at most once a minute.
 export const revalidate = 60
@@ -26,7 +29,7 @@ export default async function ContactPage() {
           <div className="booking-card">
             <h2 className="h h3">Rather pick a time yourself?</h2>
             <p className="body">Choose a free 30-minute slot in our calendar.</p>
-            <div className="actions"><a href={site.bookingUrl} className="btn btn-primary" target="_blank" rel="noopener">Open the calendar</a></div>
+            <div className="actions"><a href={site.bookingUrl} className="btn btn-primary" target="_blank" rel="noopener" data-track="Book a call">Open the calendar</a></div>
           </div>
         )}
         {site.phone && <p className="body">Or call <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></p>}

@@ -14,7 +14,7 @@ export async function CtaBlock({ title = 'Talk to a partner, not a sales team.' 
           </p>
         </div>
         <div className="cta-actions">
-          <a href={bookingHref(site)} className="btn btn-primary btn-lg">Pick a time</a>
+          <a href={bookingHref(site)} className="btn btn-primary btn-lg" data-track="Book a call">Pick a time</a>
           {site.email && <a href={`mailto:${site.email}`} className="btn btn-outline btn-lg">{site.email}</a>}
         </div>
       </div>

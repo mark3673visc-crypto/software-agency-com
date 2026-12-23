@@ -75,6 +75,18 @@ which Netlify applies on every deploy (`npm run ci` runs `payload migrate`, then
 - **Booking.** Put a Calendly or Cal.com link in Site settings › *Booking URL* and every "Book a call"
   button opens it; the contact page offers it too.
 
+## Search engines, sharing and analytics
+
+- **Search:** every page has its own title, description and canonical address. `/sitemap.xml` lists all
+  published pages and `/robots.txt` keeps crawlers out of the admin. Google also gets structured data:
+  the firm's details and FAQs on the home page, and article details on each article.
+- **Sharing:** links shared on LinkedIn, X, Slack and the like show a navy preview image with the page's
+  title, made automatically for the site, each case study and each article.
+- **Staging** should have `NOINDEX=true`, so it never shows up in search results.
+- **Analytics:** set `PLAUSIBLE_DOMAIN` or `UMAMI_WEBSITE_ID` (see `.env.example`). Besides page views,
+  these goals are recorded: *Enquiry sent*, *Newsletter signup* and *Book a call* (clicks on any booking
+  button). In Plausible, add them under Site settings › Goals › Custom event so they show up.
+
 ## Deploying (Supabase + Netlify)
 
 Do this once for **staging**, then again for **production**, each with its own Supabase project.
@@ -88,6 +100,7 @@ Do this once for **staging**, then again for **production**, each with its own S
    Under Site configuration › Environment variables, set:
    `DATABASE_URL`, `PAYLOAD_SECRET`, `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`,
    and for email `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` (see `.env.example`).
+   On staging also `NOINDEX=true`; on production `SITE_URL` (the custom domain) and the analytics setting.
 3. **Deploy.** The first build creates all the tables in Supabase.
 4. **Starting content:** from your machine, with `DATABASE_URL` in `.env` pointing at that Supabase project,
    run `npm run seed`, `npm run seed:home` and `npm run seed:pages`. Then open `/admin` on the Netlify URL and create the first staff account.

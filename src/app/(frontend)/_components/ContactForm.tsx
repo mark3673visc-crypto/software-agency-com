@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { track } from '../_lib/track'
 
 type Status = { kind: 'idle' | 'sending' | 'sent' } | { kind: 'error'; message: string }
 
@@ -20,7 +21,10 @@ export function ContactForm({ topics }: { topics: string[] }) {
         body: JSON.stringify(body),
       })
       const data = await res.json().catch(() => ({}))
-      if (res.ok) return setStatus({ kind: 'sent' })
+      if (res.ok) {
+        track('Enquiry sent')
+        return setStatus({ kind: 'sent' })
+      }
       if (data.errors) setErrors(data.errors)
       setStatus({ kind: 'error', message: data.errors ? 'Please check the highlighted fields.' : 'Something went wrong. Please try again or email us.' })
     } catch {

@@ -4,7 +4,10 @@ import { PageIntro } from '../_components/PageIntro'
 import { asMedia, getClient } from '../_lib/data'
 
 export const revalidate = 60
-export const metadata = { title: 'About', description: 'A small senior team of consultants. Meet the partners and how we work.' }
+export const metadata = {
+  title: 'About', description: 'A small senior team of consultants. Meet the partners and how we work.',
+  alternates: { canonical: '/about' },
+}
 
 const REASONS = [
   { title: 'You work with the partners', text: 'The people who plan your project are the people you meet on the first call.' },

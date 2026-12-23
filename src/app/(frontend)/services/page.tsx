@@ -8,6 +8,7 @@ export const revalidate = 60
 export const metadata = {
   title: 'Services',
   description: 'AI strategy, business and startup strategy, and technology decisions — from a small senior team.',
+  alternates: { canonical: '/services' },
 }
 
 export default async function ServicesPage() {

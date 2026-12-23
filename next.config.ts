@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // The share-image routes read this font file at run time, so ship it with them.
+  outputFileTracingIncludes: { '/**/opengraph-image*': ['./assets/fonts/**'] },
   images: {
     localPatterns: [
       {

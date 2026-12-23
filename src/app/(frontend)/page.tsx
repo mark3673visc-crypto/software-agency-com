@@ -2,11 +2,15 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CtaBlock } from './_components/CtaBlock'
 import { Icon } from './_components/Icon'
+import { JsonLd } from './_components/JsonLd'
 import { Offers } from './_components/Offers'
+import { siteUrl } from '@/siteUrl'
 import { asMedia, bookingHref, getHomeData } from './_lib/data'
 
 // Re-read content from Payload at most once a minute.
 export const revalidate = 60
+
+export const metadata = { alternates: { canonical: '/' } }
 
 export default async function HomePage() {
   const { site, team, services, offers, cases, testimonial, faqs } = await getHomeData()
@@ -15,6 +19,25 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@type': 'ProfessionalService',
+          name: site.brand,
+          url: siteUrl(),
+          description: 'Independent AI and business consultants: a small senior team for AI strategy, business and startup strategy, and technology decisions.',
+          ...(site.email && { email: site.email }),
+          ...(site.phone && { telephone: site.phone }),
+          ...(site.address && { address: site.address }),
+          ...(!!site.socials?.length && { sameAs: site.socials.map((s) => s.url) }),
+          ...(!!team.length && { employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.title || m.focus })) }),
+          ...(!!faqs.length && {
+            subjectOf: {
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+            },
+          }),
+        }}
+      />
       <div className="dark">
       <section className="wrap hero">
         <div className="hero-text">
@@ -25,7 +48,7 @@ export default async function HomePage() {
             business strategy — from first question to launch.
           </p>
           <div className="actions">
-            <a href={book} className="btn btn-primary">Book a free 30-min call</a>
+            <a href={book} className="btn btn-primary" data-track="Book a call">Book a free 30-min call</a>
             <Link href="/#work-with-us" className="btn btn-outline">See how we work</Link>
           </div>
         </div>

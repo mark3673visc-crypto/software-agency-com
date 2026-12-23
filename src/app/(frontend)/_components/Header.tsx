@@ -15,7 +15,7 @@ export function Header({ brand, bookHref }: { brand: string; bookHref: string })
         {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
         <Link href="/contact">Contact</Link>
       </nav>
-      <a href={bookHref} className="btn btn-primary btn-sm">Book a call</a>
+      <a href={bookHref} className="btn btn-primary btn-sm" data-track="Book a call">Book a call</a>
     </header>
   )
 }
