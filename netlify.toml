@@ -1,0 +1,8 @@
+# Netlify build settings. Netlify detects Next.js and adds its Next.js runtime automatically.
+[build]
+  # Apply any new database migrations to Supabase, then build the site.
+  command = "npm run ci"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"

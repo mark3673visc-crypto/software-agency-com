@@ -1,4 +1,6 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -23,6 +25,40 @@ import { Process } from './globals/Process'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// Database: Supabase Postgres when DATABASE_URL is a postgres:// address (staging, production),
+// otherwise a local SQLite file (e.g. file:./nexora.db) for working offline.
+const databaseUrl = process.env.DATABASE_URL || ''
+const usePostgres = /^postgres(ql)?:\/\//.test(databaseUrl)
+
+const db = usePostgres
+  ? postgresAdapter({
+      pool: { connectionString: databaseUrl },
+      // Schema changes reach Postgres only through migrations in src/migrations (npm run migrate:create).
+      push: false,
+      migrationDir: path.resolve(dirname, 'migrations'),
+    })
+  : sqliteAdapter({ client: { url: databaseUrl } })
+
+// File uploads: Supabase Storage (through its S3-compatible API) when S3_BUCKET is set,
+// otherwise the local media/ folder. Netlify's disk is wiped on every deploy, so set these there.
+const storage = process.env.S3_BUCKET
+  ? [
+      s3Storage({
+        collections: { media: true },
+        bucket: process.env.S3_BUCKET,
+        config: {
+          endpoint: process.env.S3_ENDPOINT,
+          region: process.env.S3_REGION,
+          forcePathStyle: true,
+          credentials: {
+            accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+            secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+          },
+        },
+      }),
+    ]
+  : []
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -37,11 +73,7 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || '',
-    },
-  }),
+  db,
   sharp,
-  plugins: [],
+  plugins: [...storage],
 })
