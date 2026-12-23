@@ -1,80 +1,67 @@
-# NEXORA — AI Consulting Website (React + Express)
+# Payload Blank Template
 
-A full-stack website for an AI / business consulting agency.
+This template comes configured with the bare minimum to get started on anything you need.
 
-- **Frontend:** React 18 + React Router, built with Vite (`client/`)
-- **Backend:** Node.js + Express REST API (`server/`)
-- **Data:** content lives in `server/src/content.js`; form submissions are saved to `server/data/db.json`
+## Quick start
 
-```
-software-agency-com/
-├─ package.json            ← scripts to run everything together
-├─ client/                 ← FRONTEND (React)
-│  ├─ index.html
-│  ├─ vite.config.js       ← forwards /api requests to the backend
-│  └─ src/
-│     ├─ main.jsx          ← starts React + the router
-│     ├─ App.jsx           ← page routes (/, /services, /contact, ...)
-│     ├─ api.js            ← fetch helper + useApi() hook
-│     ├─ config.js         ← brand name, email, phone, menu links
-│     ├─ styles.css        ← all the design (colors at the top)
-│     ├─ components/       ← Header, Footer, Sphere, Reveal, Icon, ...
-│     └─ pages/            ← one file per page
-└─ server/                 ← BACKEND (Express)
-   ├─ .env.example         ← PORT and ADMIN_KEY
-   └─ src/
-      ├─ index.js          ← API routes
-      ├─ content.js        ← services, industries, steps, articles
-      └─ db.js             ← saves data to a JSON file
-```
+This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
 
-## Run it
+## Quick Start - local setup
 
-Requires Node.js 20 or newer.
+To spin up this template locally, follow these steps:
 
-```bash
-npm run install:all          # installs root, server and client packages (first time only)
-cp server/.env.example server/.env    # then edit ADMIN_KEY if you like
-npm run dev                  # starts backend (port 5000) + frontend (port 5173)
-```
+### Clone
 
-Open **http://localhost:5173**.
+After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
 
-**Windows shortcut:** double-click `start.bat`. It installs packages if needed and opens the browser.
+### Development
 
-> If PowerShell says *"running scripts is disabled on this system"*, type `npm.cmd` instead of `npm`
-> (for example `npm.cmd run dev`), or run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+1. First [clone the repo](#clone) if you have not done so already
+2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
 
-### Production
+3. `pnpm install && pnpm dev` to install dependencies and start the dev server
+4. open `http://localhost:3000` to open the app in your browser
 
-```bash
-npm run build    # builds React into client/dist
-npm start        # Express serves the API and the built site on http://localhost:5000
-```
+That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
 
-## API
+#### Docker (Optional)
 
-| Method | URL | What it does |
-|---|---|---|
-| GET | `/api/services` | List of services |
-| GET | `/api/services/:slug` | One service |
-| GET | `/api/industries` | Industries |
-| GET | `/api/steps` | The 5-step process |
-| GET | `/api/concepts` | Sample project concepts |
-| GET | `/api/posts?category=&q=` | Articles, filtered by category and search text |
-| POST | `/api/contact` | Saves a consultation request (validated on the server) |
-| POST | `/api/newsletter` | Saves a newsletter email |
-| GET | `/api/admin/submissions` | All saved data — needs header `x-admin-key` |
+If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
 
-## Admin page
+To do so, follow these steps:
 
-Go to **/admin** (or click "Team sign-in" in the footer) and enter the `ADMIN_KEY` from `server/.env`
-(default `change-me`) to see consultation requests and subscribers.
+- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
+- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
+- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
 
-## Ideas for student exercises
+## How it works
 
-1. Change the brand name and colors (`client/src/config.js`, top of `client/src/styles.css`).
-2. Add a new service in `server/src/content.js` — it appears on the home page, services page, footer and contact form automatically.
-3. Add an article detail page: a `GET /api/posts/:slug` route + a `/insights/:slug` React route.
-4. Replace the JSON file in `db.js` with a real database (SQLite, MongoDB, PostgreSQL).
-5. Send an email when a contact form is submitted (e.g. with Nodemailer).
+The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
+
+### Collections
+
+See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
+
+- #### Users (Authentication)
+
+  Users are auth-enabled collections that have access to the admin panel.
+
+  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
+
+- #### Media
+
+  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
+
+### Docker
+
+Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
+
+1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
+1. Next run `docker-compose up`
+1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
+
+That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
+
+## Questions
+
+If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
