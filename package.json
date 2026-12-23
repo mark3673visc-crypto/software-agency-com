@@ -20,7 +20,9 @@
     "seed:home": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/home.ts",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
-    "ci": "npm run migrate && npm run build"
+    "ci": "npm run migrate && npm run build",
+    "seed:pages": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/pages.ts",
+    "reset:local": "node -e \"require('fs').rmSync('nexora.db',{force:true})\" && npm run seed && npm run seed:home && npm run seed:pages"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",

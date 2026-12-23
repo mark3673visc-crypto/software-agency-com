@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { CtaBlock } from './_components/CtaBlock'
 import { Icon } from './_components/Icon'
+import { Offers } from './_components/Offers'
 import { asMedia, bookingHref, getHomeData } from './_lib/data'
 
 // Re-read content from Payload at most once a minute.
@@ -90,19 +92,7 @@ export default async function HomePage() {
           <div className="wrap">
             <p className="kick">Work with us</p>
             <h2 className="h h2">Clear engagements, fixed scope.</h2>
-            <div className="offers">
-              {offers.map((o) => (
-                <article key={o.id} className={`offer${o.highlight ? ' offer-highlight' : ''}`}>
-                  <p className="offer-meta">{o.duration}</p>
-                  <h3 className="h offer-name">{o.name}</h3>
-                  <p className="offer-desc">{o.description}</p>
-                  <p className="h offer-price">{o.price}</p>
-                  <a href={book} className={`btn ${o.highlight ? 'btn-light' : 'btn-dark-outline'} offer-cta`}>
-                    {o.ctaLabel || 'Get in touch'}
-                  </a>
-                </article>
-              ))}
-            </div>
+            <Offers offers={offers} bookHref={book} />
           </div>
         </section>
       )}
@@ -122,6 +112,7 @@ export default async function HomePage() {
               ))}
             </div>
           )}
+          <p className="more-link"><Link href="/work" className="link-arrow">All case studies →</Link></p>
           {testimonial && (
             <figure className="quote">
               <div className="quote-photo">
@@ -161,21 +152,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section id="contact" className="wrap section">
-        <div className="cta">
-          <div className="cta-text">
-            <h2 className="h cta-title">Talk to a partner, not a sales team.</h2>
-            <p className="lead">
-              A free 30-minute call about your idea or challenge. You&apos;ll leave with honest next steps, whether or not
-              we work together.
-            </p>
-          </div>
-          <div className="cta-actions">
-            <a href={book} className="btn btn-primary btn-lg">Pick a time</a>
-            {site.email && <a href={`mailto:${site.email}`} className="btn btn-outline btn-lg">{site.email}</a>}
-          </div>
-        </div>
-      </section>
+      <CtaBlock />
     </>
   )
 }

@@ -11,6 +11,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Services } from './collections/Services'
 import { Team } from './collections/Team'
+import { Pages } from './collections/Pages'
 import { Offers } from './collections/Offers'
 import { Industries } from './collections/Industries'
 import { CaseStudies } from './collections/CaseStudies'
@@ -66,7 +67,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Team, Offers, Services, Industries, CaseStudies, Posts, Testimonials, Faqs, Leads, Subscribers, Media, Users],
+  collections: [Team, Offers, Services, Industries, CaseStudies, Posts, Testimonials, Faqs, Leads, Subscribers, Pages, Media, Users],
   globals: [SiteSettings, Process],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

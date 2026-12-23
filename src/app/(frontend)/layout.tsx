@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="skip">Skip to content</a>
         <Header brand={site.brand} bookHref={bookingHref(site)} />
         <main id="main">{children}</main>
-        <Footer brand={site.brand} address={site.address} socials={site.socials} />
+        <Footer brand={site.brand} tagline={site.tagline} email={site.email} phone={site.phone} address={site.address} socials={site.socials} />
       </body>
     </html>
   )
