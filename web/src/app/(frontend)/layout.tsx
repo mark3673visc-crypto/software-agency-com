@@ -1,0 +1,31 @@
+import React from 'react'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { Header } from './_components/Header'
+import { Footer } from './_components/Footer'
+import { bookingHref, getSite } from './_lib/data'
+import './styles.css'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-body' })
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-heading' })
+
+export async function generateMetadata() {
+  const site = await getSite()
+  return {
+    title: { default: `${site.brand} — ${site.slogan ?? 'AI & business consulting'}`, template: `%s — ${site.brand}` },
+    description: 'A small senior team of AI, business and technology consultants. Work directly with the partners.',
+  }
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSite()
+  return (
+    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+      <body>
+        <a href="#main" className="skip">Skip to content</a>
+        <Header brand={site.brand} bookHref={bookingHref(site)} />
+        <main id="main">{children}</main>
+        <Footer brand={site.brand} address={site.address} socials={site.socials} />
+      </body>
+    </html>
+  )
+}
